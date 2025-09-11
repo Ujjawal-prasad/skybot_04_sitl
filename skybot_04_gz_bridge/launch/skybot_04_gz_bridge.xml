@@ -1,0 +1,18 @@
+<launch>
+    <let name="gazebo_config_path" 
+         value="$(find-pkg-share skybot_04_gz_bridge)/config/ros_gz_bridge.yaml" />
+
+    <node pkg="ros_gz_bridge" exec="parameter_bridge">
+        <param name="config_file"
+            value="$(var gazebo_config_path)" />
+    </node>
+
+    <node pkg="skybot_04_morphing_codes" exec="COG_and_J_node"/>
+    <node pkg="skybot_04_morphing_codes" exec="Thrust_controller"/>
+    <node pkg="skybot_04_morphing_codes" exec="High_level_controller"/>
+    <!-- <node pkg="skybot_04_morphing_codes" exec="LQR_torque_controller"/> -->
+    <node pkg="skybot_04_morphing_codes" exec="PID_rate_controller"/>
+    <node pkg="skybot_04_morphing_codes" exec="Control_allocator"/>  
+    <node pkg="skybot_04_morphing_codes" exec="Manual_controller"/>
+    
+</launch>
